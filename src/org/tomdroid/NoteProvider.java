@@ -282,6 +282,10 @@ public class NoteProvider extends ContentProvider {
             values.put(Note.NOTE_CONTENT, "");
         }
 
+        if (values.containsKey(Note.TAGS) == false) {
+            values.put(Note.TAGS, "");
+        }
+
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         long rowId = db.insert(DB_TABLE_NOTES, Note.FILE, values); // not so sure I did the right thing here
         if (rowId > 0) {
