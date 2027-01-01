@@ -288,7 +288,7 @@ public abstract class SyncService {
 					int compareSync = Time.compare(syncDate, note.getLastChangeDate());
 					if(compareSync > 0) // older than last sync, means it's been deleted from server
 						deleteableNotes.add(note);
-					else if(!note.getTags().contains("system:template")) // don't push templates TODO: find out what's wrong with this, if anything
+					else if(note.getTags() == null || !note.getTags().contains("system:template")) // don't push templates TODO: find out what's wrong with this, if anything
 						pushableNotes.add(note);
 				}
 				

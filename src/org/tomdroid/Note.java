@@ -115,11 +115,13 @@ public class Note implements Serializable {
 	}
 	
 	public void setTags(String tags) {
-		this.tags = tags;
+		this.tags = (tags == null) ? "" : tags;
 	}
 	
 	public void addTag(String tag) {
-		if(tags.length() > 0)
+		if(tag == null || tag.length() == 0)
+			return;
+		if(this.tags != null && this.tags.length() > 0)
 			this.tags = this.tags+","+tag;
 		else
 			this.tags = tag;
